@@ -6,8 +6,8 @@ public class TextUI {
     private SimpleDictionary dictionary;
     
     public TextUI(Scanner scanner, SimpleDictionary dictionary){
-        this.scanner = scanner;
-        this.dictionary = dictionary;
+        scanner = scanner;
+        dictionary = dictionary;
     }
     
     public void start(){
@@ -20,17 +20,17 @@ public class TextUI {
         }
             if(word.equals("add")){
                 System.out.println("Word:");
-                String newword = scanner.nextLine();
+                String newWord = scanner.nextLine();
                 System.out.println("Translation:");
                 String translation = scanner.nextLine();
-                this.dictionary.add(newword, translation);
+                dictionary.add(newWord, translation);
                 continue;
             }
             if(word.equals("search")){
                 System.out.println("To be translated:");
                 String search = scanner.nextLine();
-                if(this.dictionary.translate(search) != null){
-                    System.out.println("Translation: "+this.dictionary.translate(search)); 
+                if(dictionary.translate(search) != null){
+                    System.out.println("Translation: " + dictionary.translate(search)); 
                 } else {
                     System.out.println("Word " + search + " was not found");
                 }
